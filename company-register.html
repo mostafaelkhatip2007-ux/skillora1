@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Company Signup - SKILLORA</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+        <link rel="shortcut icon" href="logooo.jpeg" type="image/x-icon">
+    </head>
+
+    <body>
+        <header>
+            <div class="logo-area">
+                <img src="logooo.jpeg" alt="Logo SKILLORA" class="logo-img">
+                <span class="site-name">SKILL<span>O</span>RA</span>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="courses.html">Courses</a>
+                <a href="Doctors.html">Doctors</a>
+                <a href="B2B.html">For B2B</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="controls">
+                <button id="darkModeToggle" class="icon-btn"><i
+                        class="fas fa-moon"></i></button>
+            </div>
+        </header>
+
+        <main class="register-section">
+            <div class="register-container">
+                <a href="index.html" class="close-register"
+                    aria-label="Back to home">&times;</a>
+                <h2>Company Signup</h2>
+                <p>Enter company details to create your enterprise training
+                    account.</p>
+                <form id="companyRegisterForm">
+                    <div class="form-group">
+                        <label for="companyName">Company Name</label>
+                        <input type="text" id="companyName" name="companyName"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactPerson">Contact Person</label>
+                        <input type="text" id="contactPerson"
+                            name="contactPerson" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="companyEmail">Company Email</label>
+                        <input type="email" id="companyEmail"
+                            name="companyEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="teamSize">Team Size</label>
+                        <input type="number" id="teamSize" name="teamSize"
+                            min="1" placeholder="Number of seats" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword"
+                            name="confirmPassword" required>
+                    </div>
+                    <button type="submit" class="register-btn">Create Company
+                        Account</button>
+                </form>
+            </div>
+        </main>
+
+        <script src="script.js"></script>
+        <script>
+        const companyRegisterForm = document.getElementById('companyRegisterForm');
+        companyRegisterForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const companyName = document.getElementById('companyName').value.trim();
+            const contactPerson = document.getElementById('contactPerson').value.trim();
+            const companyEmail = document.getElementById('companyEmail').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const teamSize = document.getElementById('teamSize').value;
+
+            if (password !== confirmPassword) {
+                alert('Passwords do not match');
+                return;
+            }
+            localStorage.setItem('userRole', 'company');
+            localStorage.setItem('userName', companyName);
+            localStorage.setItem('userEmail', companyEmail);
+            localStorage.setItem('companyContactPerson', contactPerson);
+            localStorage.setItem('companyTeamSize', teamSize);
+            location.href = 'company-dashboard.html';
+        });
+    </script>
+    </body>
+
+</html>

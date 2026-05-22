@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Instructor Dashboard - SKILLORA</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+        <link rel="shortcut icon" href="logooo.jpeg" type="image/x-icon">
+    </head>
+    <body>
+        <header>
+            <div class="logo-area">
+                <img src="logooo.jpeg" alt="Logo SKILLORA" class="logo-img">
+                <span class="site-name">SKILL<span>O</span>RA</span>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="courses.html">Courses</a>
+                <a href="Doctors.html">Doctors</a>
+                <a href="B2B.html">For B2B</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="controls">
+                <button id="darkModeToggle" class="icon-btn"><i
+                        class="fas fa-moon"></i></button>
+                <button id="logoutBtn" class="icon-btn" title="Logout"><i
+                        class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <section class="dashboard-hero">
+                <div class="dashboard-welcome">
+                    <span class="dashboard-role-tag">Instructor</span>
+                    <h1 id="dashboardWelcome">Welcome, Instructor</h1>
+                    <p id="dashboardIntro">Manage your students, monitor
+                        progress, and follow up through the instructor
+                        dashboard.</p>
+                </div>
+                <div class="dashboard-profile-card">
+                    <div class="profile-icon"><i
+                            class="fas fa-user-circle"></i></div>
+                    <div class="profile-info">
+                        <span id="dashboardAccountName">Instructor Name</span>
+                        <small>Instructor Account</small>
+                    </div>
+                </div>
+            </section>
+
+            <section id="instructorTools"
+                class="dashboard-section dashboard-cards-section">
+                <h2>Instructor Tools</h2>
+                <div class="dashboard-cards">
+                    <article class="dashboard-card">
+                        <div class="dashboard-card-icon"><i
+                                class="fas fa-chart-line"></i></div>
+                        <h3>Performance & Feedback</h3>
+                        <p>Track student progress, review recent grades, and
+                            share feedback to help learners improve.</p>
+                        <ul>
+                            <li>58 active learners</li>
+                            <li>124 assignments graded</li>
+                            <li>82% average completion rate</li>
+                        </ul>
+                        <div class="dashboard-card-list">
+                            <strong>Recent students:</strong>
+                            <ul>
+                                <li>Sara M. — 91% course progress</li>
+                                <li>Youssef K. — Assignment 5 reviewed</li>
+                                <li>Lina A. — Needs follow-up on quiz 3</li>
+                            </ul>
+                        </div>
+                        <button class="register-btn dashboard-action"
+                            onclick="location.href='instructor-performance.html'">Open
+                            Performance Dashboard</button>
+                    </article>
+                    <article class="dashboard-card">
+                        <div class="dashboard-card-icon"><i
+                                class="fas fa-calendar-alt"></i></div>
+                        <h3>Session Scheduler</h3>
+                        <p>Publish live lesson dates, office hours, and session
+                            links so students can join at the right time.</p>
+                        <ul>
+                            <li>12 live classes planned</li>
+                            <li>3 weekly office hours</li>
+                            <li>2 demo workshops scheduled</li>
+                        </ul>
+                        <div class="dashboard-card-list">
+                            <strong>Next sessions:</strong>
+                            <ul>
+                                <li>Intro Review — Mon 9:00 AM</li>
+                                <li>Project Clinic — Wed 4:00 PM</li>
+                                <li>Exam Prep — Fri 7:00 PM</li>
+                            </ul>
+                        </div>
+                        <button class="register-btn dashboard-action"
+                            onclick="location.href='instructor-schedule.html'">Open
+                            Scheduler</button>
+                    </article>
+                    <article class="dashboard-card">
+                        <div class="dashboard-card-icon"><i
+                                class="fas fa-book-open"></i></div>
+                        <h3>Content Manager</h3>
+                        <p>Organize modules, upload lesson files, and share
+                            videos and handouts with students.</p>
+                        <ul>
+                            <li>6 modules structured</li>
+                            <li>28 lessons active</li>
+                            <li>4 video tutorials added</li>
+                        </ul>
+                        <div class="dashboard-card-list">
+                            <strong>Recent resources:</strong>
+                            <ul>
+                                <li>Week 4 slide deck.pdf</li>
+                                <li>Module 2 coding demo.mp4</li>
+                                <li>Quiz answer sheet.docx</li>
+                            </ul>
+                        </div>
+                        <button class="register-btn dashboard-action"
+                            onclick="location.href='instructor-content.html'">Open
+                            Content Manager</button>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <script src="script.js"></script>
+        <script>
+        const userName = localStorage.getItem('userName') || 'Instructor';
+        document.getElementById('dashboardWelcome').textContent = `Welcome back, ${userName}`;
+        document.getElementById('dashboardAccountName').textContent = userName;
+    </script>
+    </body>
+</html>

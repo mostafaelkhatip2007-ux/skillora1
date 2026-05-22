@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Student Dashboard - SKILLORA</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+        <link rel="shortcut icon" href="logooo.jpeg" type="image/x-icon">
+    </head>
+    <body>
+        <header>
+            <div class="logo-area">
+                <img src="logooo.jpeg" alt="Logo SKILLORA" class="logo-img">
+                <span class="site-name">SKILL<span>O</span>RA</span>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="courses.html">Courses</a>
+                <a href="Doctors.html">Doctors</a>
+                <a href="B2B.html">For B2B</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="controls">
+                <button id="darkModeToggle" class="icon-btn"><i
+                        class="fas fa-moon"></i></button>
+                <button id="logoutBtn" class="icon-btn" title="Logout"><i
+                        class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <section class="dashboard-hero">
+                <div class="dashboard-welcome">
+                    <span class="dashboard-role-tag">Student</span>
+                    <h1 id="dashboardWelcome">Welcome, Student</h1>
+                    <p id="dashboardIntro">Your student dashboard shows the
+                        course systems and package choices that match the
+                        business model.</p>
+                </div>
+                <div class="dashboard-profile-card">
+                    <div class="profile-icon"><i
+                            class="fas fa-user-circle"></i></div>
+                    <div class="profile-info">
+                        <span id="dashboardAccountName">Student Name</span>
+                        <small>Student Account</small>
+                    </div>
+                </div>
+            </section>
+
+            <section id="studentPackages"
+                class="dashboard-section dashboard-cards-section">
+                <h2>Student Course Packages</h2>
+                <div class="dashboard-cards">
+                    <article class="dashboard-card pricing-card">
+                        <div class="pricing-tag">Basic</div>
+                        <div class="dashboard-card-icon"><i
+                                class="fas fa-book-open"></i></div>
+                        <div class="pricing-price">500 EGP / month</div>
+                        <p class="pricing-description">Basic entry package with
+                            essential learning tools.</p>
+                        <ul class="pricing-features">
+                            <li><i class="fas fa-check"></i> High quality
+                                content</li>
+                            <li><i class="fas fa-check"></i> Public forum
+                                (discussion)</li>
+                        </ul>
+                        <button class="pricing-action"
+                            data-package="basic">Choose Basic</button>
+                    </article>
+                    <article class="dashboard-card pricing-card featured-card">
+                        <div class="pricing-tag">Plus</div>
+                        <div class="dashboard-card-icon"><i
+                                class="fas fa-layer-group"></i></div>
+                        <div class="pricing-price">1,000 EGP / month</div>
+                        <p class="pricing-description">Subscription package with
+                            full access and course support.</p>
+                        <ul class="pricing-features">
+                            <li><i class="fas fa-check"></i> Full access</li>
+                            <li><i class="fas fa-check"></i> Offline mode</li>
+                            <li><i class="fas fa-check"></i> Certificates after
+                                completion</li>
+                            <li><i class="fas fa-check"></i> Quizzes /
+                                Assignments</li>
+                            <li><i class="fas fa-check"></i> Technical support
+                                (discussion)</li>
+                        </ul>
+                        <button class="pricing-action"
+                            data-package="plus">Choose Plus</button>
+                    </article>
+                    <article class="dashboard-card pricing-card">
+                        <div class="pricing-tag">Ultimate</div>
+                        <div class="dashboard-card-icon"><i
+                                class="fas fa-rocket"></i></div>
+                        <div class="pricing-price">1,200 EGP / month</div>
+                        <p class="pricing-description">Complete learning
+                            experience with mentorship and advanced
+                            tracking.</p>
+                        <ul class="pricing-features">
+                            <li><i class="fas fa-check"></i> Mentorship</li>
+                            <li><i class="fas fa-check"></i> Quizzes /
+                                Assignments</li>
+                            <li><i class="fas fa-check"></i> Progress
+                                tracking</li>
+                            <li><i class="fas fa-check"></i> Contests</li>
+                            <li><i class="fas fa-check"></i> Certificates after
+                                full topic</li>
+                            <li><i class="fas fa-check"></i> Technical support
+                                (discussion)</li>
+                        </ul>
+                        <button class="pricing-action"
+                            data-package="ultimate">Choose Ultimate</button>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <script src="script.js"></script>
+        <script>
+        const userName = localStorage.getItem('userName') || 'Student';
+        document.getElementById('dashboardWelcome').textContent = `Welcome back, ${userName}`;
+        document.getElementById('dashboardAccountName').textContent = userName;
+    </script>
+    </body>
+</html>

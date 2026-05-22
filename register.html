@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Register - SKILLORA</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+        <link rel="shortcut icon" href="logooo.jpeg" type="image/x-icon">
+    </head>
+    <body>
+        <header>
+            <div class="logo-area">
+                <img src="logooo.jpeg" alt="Logo SKILLORA" class="logo-img">
+                <span class="site-name">SKILL<span>O</span>RA</span>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="courses.html">Courses</a>
+                <a href="Doctors.html">Doctors</a>
+                <a href="B2B.html">For B2B</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="controls">
+                <button id="darkModeToggle" class="icon-btn"><i
+                        class="fas fa-moon"></i></button></div>
+        </header>
+
+        <main class="register-section">
+            <div class="register-container">
+                <a href="index.html" class="close-register"
+                    aria-label="Back to home">&times;</a>
+                <h2 id="registerTitle">Create New Account</h2>
+                <p id="registerSubtitle">Enter your details to continue.</p>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword"
+                            name="confirmPassword" required>
+                    </div>
+                    <button type="submit" class="register-btn">Continue</button>
+                </form>
+            </div>
+        </main>
+
+        <script src="script.js"></script>
+        <script>
+        const selectedRole = localStorage.getItem('selectedRole');
+        const registerTitle = document.getElementById('registerTitle');
+        const registerSubtitle = document.getElementById('registerSubtitle');
+        const registerForm = document.getElementById('registerForm');
+
+        const roleLabels = {
+            student: 'Student Signup',
+            teacher: 'Register as Instructor',
+            company: 'Register as Company'
+        };
+        const roleSubtitles = {
+            student: 'Choose your student plan after entering your details.',
+            teacher: 'Enter your instructor account information.',
+            company: 'Enter your company account information.'
+        };
+
+        const role = selectedRole || 'student';
+        registerTitle.textContent = roleLabels[role] || 'Create New Account';
+        if (registerSubtitle) {
+            registerSubtitle.textContent = roleSubtitles[role] || 'Enter your details to continue.';
+        }
+
+        function completeRegistration(roleType, name, email) {
+            localStorage.setItem('userRole', roleType);
+            localStorage.setItem('userName', name);
+            localStorage.setItem('userEmail', email);
+            if (roleType === 'student') {
+                window.location.href = 'student-dashboard.html';
+            } else if (roleType === 'teacher') {
+                window.location.href = 'teacher-dashboard.html';
+            } else {
+                window.location.href = 'company-dashboard.html';
+            }
+        }
+
+        registerForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (password !== confirmPassword) {
+                alert('Passwords do not match');
+                return;
+            }
+
+            completeRegistration(role, name, email);
+        });
+    </script>
+    </body>
+</html></content>

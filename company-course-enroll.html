@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Company Course Enrollment - SKILLORA</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+        <link rel="shortcut icon" href="logooo.jpeg" type="image/x-icon">
+    </head>
+
+    <body>
+        <header>
+            <div class="logo-area">
+                <img src="logooo.jpeg" alt="Logo SKILLORA" class="logo-img">
+                <span class="site-name">SKILL<span>O</span>RA</span>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="courses.html">Courses</a>
+                <a href="B2B.html">For B2B</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="controls">
+                <button id="darkModeToggle" class="icon-btn"><i
+                        class="fas fa-moon"></i></button>
+            </div>
+        </header>
+
+        <main class="content-section course-enroll-section">
+            <div class="section-box">
+                <h1>Company Course Enrollment</h1>
+                <p>Register a team for the selected enterprise package and
+                    choose the training track.</p>
+            </div>
+
+            <div class="enroll-form-container">
+                <form id="companyEnrollForm" class="enroll-form">
+                    <div class="form-group">
+                        <label for="selectedPackage">Selected Package</label>
+                        <input type="text" id="selectedPackage" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="companyName">Company Name</label>
+                        <input type="text" id="companyName" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="companyEmail">Contact Email</label>
+                        <input type="email" id="companyEmail" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="teamSize">Team Size</label>
+                        <input type="text" id="teamSize" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="courseField">Choose Training Track</label>
+                        <select id="courseField" required>
+                            <option value>Choose track</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="fieldDoctor">Choose Instructor</label>
+                        <select id="fieldDoctor" required>
+                            <option value>Choose instructor</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="trainingGoal">Training Goal</label>
+                        <textarea id="trainingGoal" rows="4"
+                            placeholder="Describe the team's training objective"
+                            required></textarea>
+                    </div>
+                    <button type="submit" class="register-btn">Enroll Company
+                        Team</button>
+                </form>
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-container">
+                <div class="footer-brand">
+                    <img src="logo.jpeg" alt="Skillora Logo"
+                        class="footer-logo">
+                    <h3>SKILLORA</h3>
+                    <p>Corporate teams get tailored learning plans, expert
+                        instructors, and performance reports.</p>
+                </div>
+            </div>
+        </footer>
+
+        <script src="script.js"></script>
+    </body>
+
+</html>
